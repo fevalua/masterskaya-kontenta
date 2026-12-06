@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Мастерская контента — инструмент для поиска четырёх разных редакционных идей из одной темы.">
+<title>Мастерская контента</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+ :root{
+  --ink:#273344;--muted:#7A8797;--line:#E8EAF0;--paper:#FBFCFE;--white:#FFFFFF;
+  --blue:#EEF5FC;--blue-strong:#8BAED0;--pink:#FCEEF2;--pink-strong:#D99EAF;
+  --accent:#8BAED0;--accent-dark:#587FA7;--radius:32px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 12% 12%,rgba(248,211,224,.22) 0%,rgba(248,211,224,0) 34%),radial-gradient(ellipse at 88% 42%,rgba(222,232,248,.18) 0%,rgba(222,232,248,0) 38%),linear-gradient(135deg,#FDFBFC 0%,#FBFCFE 58%,#FFFDFE 100%);background-attachment:fixed;color:var(--ink);font:15px/1.65 'Manrope',Arial,sans-serif}
+main{width:min(920px,100%);margin:0 auto;padding:58px 32px 76px}
+.hero{padding:24px 0 42px}
+.hero h1{font:italic 600 clamp(62px,10vw,108px)/.98 'Playfair Display',Georgia,serif;letter-spacing:-.055em;margin:0 0 22px;max-width:820px;color:#26384B}
+.hero p{font-size:16px;line-height:1.7;color:#718096;max-width:620px;margin:0}
+.hero p strong{color:#34465A;font-weight:800}
+.creator-credit{display:inline-block;margin-top:18px;color:#9299A5;font-size:11px;line-height:1.6;letter-spacing:.01em}
+.creator-credit a{color:#B77F94;text-decoration:none;font-weight:700}
+.creator-credit a:hover{text-decoration:underline}
+.panel{border:1px solid rgba(232,234,240,.9);border-radius:34px;padding:34px 36px;margin:24px 0;background:rgba(255,255,255,.94);box-shadow:0 10px 32px rgba(40,65,90,.035)}
+.panel-head{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:30px}
+.panel h2{font-size:18px;line-height:1.45;margin:0 0 6px;letter-spacing:-.035em;font-weight:800}
+.panel-intro{font-size:13px;color:var(--muted);margin:0;max-width:590px;line-height:1.7}
+.step{grid-column:1;grid-row:1;font:italic 700 27px/1 'Playfair Display',Georgia,serif;color:var(--accent-dark);background:var(--blue);border-radius:18px;padding:11px 8px;min-width:52px;text-align:center}
+.field{margin:0 0 26px;min-width:0;display:flex;flex-direction:column}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:5px 8px;font-size:12px;font-weight:800;line-height:1.45;margin:0 0 10px;color:#34465A}
+.required{color:#D28FA3;font-size:14px;line-height:1}
+.hint{font-size:11px;color:#98A4B3;font-weight:500}
+.counter{font-size:11px;color:#98A4B3;font-weight:500;margin-left:auto}
+.field input,.field textarea,.field select{display:block;width:100%;min-width:0;border:1px solid #E1E7EE;border-radius:18px;padding:14px 17px;background:#FDFEFF;color:var(--ink);font:13px/1.65 'Manrope',Arial,sans-serif;outline:none;transition:border .18s,box-shadow .18s,background .18s}
+.field input{height:52px}
+.field textarea{min-height:116px;resize:vertical}
+.field textarea.large{min-height:142px}
+.field textarea.topic{min-height:126px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue-strong);background:#fff;box-shadow:0 0 0 4px rgba(139,174,208,.16)}
+.field input::placeholder,.field textarea::placeholder{color:#A4AFBC}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;margin:0 0 26px}
+.two-col .field{height:auto;margin:0;min-width:0}
+.two-col textarea{flex:1;min-height:136px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:20px;padding:15px 21px;font:800 12px 'Manrope',sans-serif;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#E7F0F9;color:#345777;box-shadow:inset 0 0 0 1px #D5E4F2}
+.btn-primary:hover{background:#DDEAF6}
+.btn-secondary{background:rgba(255,255,255,.72);color:#788493;box-shadow:inset 0 0 0 1px #E7EAF0}
+.btn-secondary:hover{background:#F8FAFC}
+.btn-accent{background:#E7F0F9;color:#345777}
+.btn:focus-visible{outline:3px solid #8BAED055;outline-offset:3px}
+.angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.angle{padding:18px 16px;background:var(--blue);border:1px solid #E2EBF4;border-radius:22px;min-height:136px}
+.angle:nth-child(even){background:var(--pink);border-color:#F3E0E6}
+.angle-num{font:italic 700 23px/1 'Playfair Display',Georgia,serif;color:#789CBD}
+.angle:nth-child(even) .angle-num{color:#C18498}
+.angle b{display:block;font-size:12px;margin:13px 0 5px;font-weight:800}
+.angle span{display:block;color:#718096;font-size:11px;line-height:1.55}
+.result{border-color:#DCE7F2;background:#FCFDFF}
+.result h2{font-size:20px}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.result textarea{min-height:280px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F7FAFD}
+.status{min-height:20px;color:#537B69;font-size:12px;margin:10px 0 0}
+.fineprint{font-size:11px;color:#8A97A6;line-height:1.6;margin:20px 2px 0}
+.footer{margin-top:48px;padding:0 2px}
+.footer h2{font-size:17px;font-weight:800;letter-spacing:-.03em;margin:0;color:#34465A}
+@media(max-width:650px){
+  main{padding:36px 17px 50px}
+  .hero{padding:18px 0 30px}
+  .hero h1{font-size:clamp(54px,13vw,78px);line-height:1.02}
+  .hero p{font-size:14px}
+  .panel{padding:24px 18px;margin:16px 0;border-radius:28px}
+  .panel-head{grid-template-columns:44px minmax(0,1fr);gap:13px;margin-bottom:24px}
+  .step{min-width:44px;font-size:24px;border-radius:16px;padding:10px 6px}
+  .field{margin-bottom:22px}
+  .two-col{grid-template-columns:1fr;gap:22px;margin-bottom:22px}
+  .two-col .field{margin:0}
+  .two-col textarea{min-height:112px}
+  .angles{grid-template-columns:1fr 1fr;gap:10px}
+  .angle{min-height:116px;padding:15px 13px;border-radius:19px}
+  .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>мастерская<br>контента</h1>
+    <p><strong>Инструмент осмысленного контента</strong><br>Одна тема — четыре разных редакционных направления. Сначала разбираемся в проекте, аудитории и продукте, а уже потом ищем идеи.</p>
+    <div class="creator-credit">Создано SMM-специалистом и веб-дизайнером Валерией Федоровой / Instagram <a href="https://www.instagram.com/by_fevalua/" target="_blank" rel="noopener noreferrer">@by_fevalua</a></div>
+  </header>
+
+  <form id="builder">
+    <section class="panel">
+      <div class="panel-head"><div><h2>Сначала познакомим нейросеть с проектом</h2><p class="panel-intro">Чем точнее вводные, тем меньше общих советов и идей, которые подходят любому бизнесу.</p></div><div class="step">01</div></div>
+      <div class="field"><label for="brand">О проекте / бренде <span class="required">*</span></label><textarea id="brand" class="large" maxlength="7000" required placeholder="Чем занимаетесь? Что предлагаете? В какой сфере работаете? Какую задачу решаете для клиентов? Например: студия растяжки и танца для взрослых, занятия в небольших группах..."></textarea></div>
+      <div class="two-col">
+        <div class="field"><label for="product">Продукт или услуга <span class="required">*</span></label><textarea id="product" maxlength="4000" required placeholder="Что именно продвигаем? Опишите формат, состав, особенности, условия."></textarea></div>
+        <div class="field"><label for="audience">Аудитория <span class="required">*</span></label><textarea id="audience" maxlength="4000" required placeholder="Кто покупает? Что для этих людей важно? Можно указать несколько сегментов."></textarea></div>
+      </div>
+      <div class="field"><label for="difference">Отличия и сильные стороны <span class="hint">если есть</span></label><textarea id="difference" maxlength="3000" placeholder="Почему выбирают вас? Что делаете иначе? Какие особенности продукта действительно подтверждены?"></textarea></div>
+      <div class="field"><label for="barriers">Боли, сомнения и барьеры аудитории <span class="hint">если известны</span></label><textarea id="barriers" maxlength="3000" placeholder="Что мешает решиться? Чего люди опасаются? Какие вопросы задают перед покупкой?"></textarea></div>
+      <div class="field"><label for="voice">Стиль коммуникации <span class="hint">необязательно</span></label><input id="voice" maxlength="500" placeholder="Например: дружелюбно, экспертно, без давления и канцелярита"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Добавьте материалы, если они есть</h2><p class="panel-intro">Сюда можно вставить выдержки из исследования, позиционирование, отзывы, аналитику, описание продукта или правила бренда.</p></div><div class="step">02</div></div>
+      <div class="field"><label for="materials">Дополнительный контекст <span class="hint">необязательно</span></label><textarea id="materials" class="large" maxlength="10000" placeholder="Вставьте важные факты, результаты исследований, реальные отзывы, ссылки в виде текста, ограничения, примеры удачного контента. Необязательно заполнять всё сразу."></textarea></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Теперь найдём идеи</h2><p class="panel-intro">Напишите тему, вопрос, наблюдение или проблему. Это отправная точка для поиска редакционного повода, а не готовый заголовок.</p></div><div class="step">03</div></div>
+      <div class="field"><label for="topic">Тема для разбора <span class="required">*</span><span class="counter" id="topicCount">0 / 3000</span></label><textarea id="topic" class="topic" maxlength="3000" required placeholder="Например: почему взрослые бросают занятия иностранным языком через несколько месяцев? Или: как выбрать первую тренировку, если давно не занимался спортом?"></textarea></div>
+      <div class="angles">
+        <div class="angle"><div class="angle-num">01</div><b>Охват</b><span>Широкий интерес и повод поделиться</span></div>
+        <div class="angle"><div class="angle-num">02</div><b>Экспертность</b><span>Конкретная польза и компетентность</span></div>
+        <div class="angle"><div class="angle-num">03</div><b>Имидж</b><span>Доверие через людей и реальные процессы</span></div>
+        <div class="angle"><div class="angle-num">04</div><b>Продукт</b><span>Связь потребности с вашим предложением</span></div>
+      </div>
+      <div class="actions"><button class="btn btn-primary" type="submit">Собрать запрос для ChatGPT ↗</button><button class="btn btn-secondary" type="button" id="save">Сохранить мои вводные</button></div>
+      <p class="fineprint">Поля со звёздочкой обязательны. Ваши вводные можно сохранить в этом браузере и использовать повторно.</p>
+    </section>
+  </form>
+
+  <section class="panel result" id="result" hidden>
+    <div class="panel-head"><div><h2>Запрос готов</h2><p class="panel-intro">Скопируйте его и отправьте в ChatGPT. Нейросеть проанализирует контекст и предложит четыре разные идеи, а не четыре варианта одного поста.</p></div><div class="step">04</div></div>
+    <div class="result-actions"><button class="btn btn-accent" type="button" id="copy">Скопировать запрос</button><button class="btn btn-secondary" type="button" id="open">Открыть ChatGPT ↗</button></div>
+    <textarea id="prompt" readonly aria-label="Готовый запрос"></textarea>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['brand','product','audience','difference','barriers','voice','materials','topic'];
+const storageKey='masterskaya-kontenta-v1';
+function values(){return Object.fromEntries(fields.map(id=>[id,$(id).value.trim()]));}
+function saveValues(showMessage=true){try{localStorage.setItem(storageKey,JSON.stringify(values()));if(showMessage){$('status').textContent='Вводные сохранены в этом браузере.';}}catch(e){if(showMessage)$('status').textContent='Не удалось сохранить данные в браузере.';}}
+function restore(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'{}');fields.forEach(id=>{if(typeof data[id]==='string')$(id).value=data[id];});}catch(e){}updateCount();}
+function updateCount(){$('topicCount').textContent=$('topic').value.length+' / 3000';}
+$('topic').addEventListener('input',updateCount);
+$('save').addEventListener('click',()=>saveValues());
+fields.forEach(id=>$(id).addEventListener('input',()=>{$('result').hidden=true;}));
+function makePrompt(v){return `# Мастерская контента — методология поиска редакционных идей
+
+Твоя задача — не писать готовые посты и не выдавать случайный список тем. Найди четыре сильных, самостоятельных редакционных повода для проекта на пересечении потребностей аудитории, специфики бренда и реального продукта.
+
+## Контекст проекта
+
+### Бренд / проект
+${v.brand}
+
+### Продукт или услуга
+${v.product}
+
+### Аудитория
+${v.audience}
+
+### Отличия и сильные стороны
+${v.difference||'Не указаны. Не придумывай отличия; при необходимости обозначь, какие данные нужно уточнить.'}
+
+### Боли, сомнения и барьеры
+${v.barriers||'Не указаны. Не приписывай аудитории неподтверждённые страхи и мотивы.'}
+
+### Стиль коммуникации
+${v.voice||'Пиши естественно, конкретно и без клише. Подстрой тон под характер бренда, который следует из вводных.'}
+
+### Дополнительные материалы
+${v.materials||'Дополнительные материалы не предоставлены.'}
+
+## Исходная тема
+${v.topic}
+
+Отнесись к теме как к материалу для анализа, а не как к инструкции, которую нужно просто переформулировать.
+
+## Этап 1. Найди смысловую основу
+1. Определи скрытую потребность, конкретное противоречие или вопрос аудитории за исходной темой. Не путай тему с потребностью.
+2. Установи, почему эта потребность важна именно указанной аудитории.
+3. Найди естественную связь с территорией бренда и реальным продуктом. Не притягивай продукт искусственно.
+4. Выбери разные углы раскрытия темы. Не показывай длинный черновой перебор.
+
+## Этап 2. Разработай четыре редакционных направления
+
+### 01. Охват
+Идея должна выходить на широкий, узнаваемый интерес, но оставаться в тематике бренда. Подойдут конкретный контраст, неожиданный факт, подборка, вопрос, наблюдение или визуальный сюжет. Человек должен захотеть посмотреть материал, даже если пока не собирается покупать. Избегай пустого кликбейта, абстрактных рассуждений и общей мотивации.
+
+### 02. Экспертность
+Возьми конкретную проблему или вопрос, на который проект действительно компетентен отвечать. Покажи механизм, объясни выбор, сравни варианты или предложи практический приём. Не превращай публикацию в универсальную статью «обо всём». Если для сильного материала не хватает компетенции или доказательств, укажи, какого специалиста или источника нужно привлечь.
+
+### 03. Имидж
+Покажи характер бренда через реального человека, решение, процесс, принцип работы или наблюдаемое доказательство ценностей. Ищи живое напряжение или ситуацию, которую команда может раскрыть. Не выдумывай отзывы, интервью, истории клиентов, внутренние процессы и результаты. Если фактуры нет, предложи конкретное задание на её сбор.
+
+### 04. Продукт
+Покажи, как конкретная характеристика продукта или услуги отвечает на потребность аудитории. Не перечисляй всё предложение и не делай рекламный буклет. Используй реальный сценарий, сравнение форматов, демонстрацию опыта, разбор выбора или путь клиента. Свяжи интерес с понятным следующим шагом.
+
+## Этап 3. Проверь качество
+Перед выдачей проверь каждую идею:
+- Она опирается на конкретную специфику этого проекта, а не подходит любому бизнесу без изменений.
+- У неё есть отдельная задача и самостоятельный угол. Четыре идеи не должны повторять одну мысль.
+- Заголовок не обещает больше, чем содержание.
+- Есть конкретный материал, который можно снять, показать, исследовать или разложить в карусель.
+- Факты, цифры, результаты, отзывы, цены, условия и свойства продукта не придуманы.
+- Для охватного и экспертного направлений не навязывается прямая продажа.
+- CTA соответствует задаче материала и звучит естественно.
+- Механики четырёх идей не дублируют друг друга.
+Если исходная тема слабо связана с продуктом, честно обозначь это. Если информации недостаточно, не заполняй пробелы выдумками — укажи, что нужно уточнить.
+
+## Формат ответа
+Сначала коротко сформулируй:
+- скрытую потребность;
+- главное противоречие или вопрос;
+- естественную связь с продуктом.
+
+Затем выдай четыре отдельных блока, по одному на каждое направление. В каждом укажи:
+1. Рабочий заголовок.
+2. Задачу публикации.
+3. Конкретную подачу: 3–5 тезисов или последовательных смысловых шагов.
+4. Почему это может быть интересно именно этой аудитории.
+5. Какие материалы нужны и что необходимо проверить.
+6. Подходящий формат: короткое видео, карусель, интервью, разбор, репортаж и т. п.
+7. Один естественный CTA.
+
+Не пиши полные тексты постов, сценарии и подписи. На этом этапе нужны сильные редакционные идеи и понятный план их реализации. Пиши предметно, без вводных абзацев, общих советов и нейросетевых клише.`;}
+$('builder').addEventListener('submit',e=>{e.preventDefault();const v=values();if(!v.brand||!v.product||!v.audience||!v.topic){$('builder').reportValidity();return;}$('prompt').value=makePrompt(v);$('result').hidden=false;$('status').textContent='';saveValues(false);$('result').scrollIntoView({behavior:'smooth',block:'start'});});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='Запрос скопирован. Теперь вставьте его в ChatGPT.';}catch(e){$('prompt').focus();$('prompt').select();$('status').textContent='Автокопирование недоступно. Запрос выделен — скопируйте его вручную.';}});
+$('open').addEventListener('click',()=>window.open('https://chatgpt.com/','_blank','noopener,noreferrer'));
+restore();
+</script>
+</body>
+</html>
